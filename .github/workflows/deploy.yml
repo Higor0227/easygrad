@@ -4,6 +4,7 @@ on:
   push:
     branches: [main, master]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -25,14 +26,22 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - name: Baixar oferta de turmas (branch dados)
+        run: |
+          if git fetch --depth 1 origin dados; then
+            mkdir -p public/turmas
+            git archive FETCH_HEAD | tar -x -C public/turmas
+          else
+            echo "Branch dados ainda não existe; site sai sem a oferta de turmas."
+          fi
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
-        if: github.event_name == 'push' && github.ref_name == github.event.repository.default_branch
+        if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
         with:
           path: dist
 
   deploy:
-    if: github.event_name == 'push' && github.ref_name == github.event.repository.default_branch
+    if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
     needs: build
     runs-on: ubuntu-latest
     environment:

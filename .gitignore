@@ -27,3 +27,6 @@ dist-ssr
 fixtures/private/
 *.PDF
 *.pdf
+
+# Oferta de turmas: vem do branch `dados` (scripts/coletar-turmas.ts)
+public/turmas/

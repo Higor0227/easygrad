@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Motor } from './core/engine'
 import { Icone } from './ui/comum'
 import { Falta } from './ui/Falta'
+import { Grade } from './ui/Grade'
 import { Importar } from './ui/Importar'
 import { Mapa } from './ui/Mapa'
 import { Optativas } from './ui/Optativas'
@@ -11,7 +12,7 @@ import { Planejador } from './ui/Planejador'
 import { useHistorico } from './ui/useHistorico'
 import { useDados } from './ui/store'
 
-type Aba = 'painel' | 'falta' | 'mapa' | 'optativas' | 'planejador' | 'desempenho'
+type Aba = 'painel' | 'falta' | 'mapa' | 'optativas' | 'planejador' | 'grade' | 'desempenho'
 
 const ABAS: { id: Aba; rotulo: string }[] = [
   { id: 'painel', rotulo: 'Painel' },
@@ -19,6 +20,7 @@ const ABAS: { id: Aba; rotulo: string }[] = [
   { id: 'mapa', rotulo: 'Mapa do curso' },
   { id: 'optativas', rotulo: 'Optativas' },
   { id: 'planejador', rotulo: 'Planejador' },
+  { id: 'grade', rotulo: 'Montar grade' },
   { id: 'desempenho', rotulo: 'Desempenho' },
 ]
 
@@ -107,6 +109,7 @@ export default function App() {
         {aba === 'mapa' && <Mapa motor={motor} />}
         {aba === 'optativas' && <Optativas motor={motor} />}
         {aba === 'planejador' && <Planejador motor={motor} />}
+        {aba === 'grade' && <Grade motor={motor} />}
         {aba === 'desempenho' && <Desempenho historico={historico} aoImportar={salvarHistorico} aoApagar={() => salvarHistorico(null)} />}
       </main>
 
