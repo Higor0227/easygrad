@@ -42,6 +42,6 @@ npm test        # testes
 npm run build   # gera dist/
 ```
 
-O workflow `.github/workflows/deploy.yml` roda os testes e, na `main`, publica no GitHub Pages. Para isso, ative em *Settings → Pages → Source: GitHub Actions*.
+O workflow `.github/workflows/deploy.yml` roda os testes e, na branch padrão (`master`), publica no GitHub Pages. Para isso, ative em *Settings → Pages → Source: GitHub Actions*.
 
 > Estimativas não oficiais. Confirme sempre com a coordenação do curso.
