@@ -1,0 +1,58 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Superfícies e texto */
+  --color-fundo: #f6f7f9;
+  --color-superficie: #ffffff;
+  --color-borda: #e4e7ec;
+  --color-texto: #191919;
+  --color-texto-2: #5b6170;
+  --color-texto-3: #8a909c;
+
+  /* Destaque (azul da rampa sequencial) */
+  --color-acento: #257de0;
+  --color-acento-forte: #1b64be;
+  --color-acento-claro: #84b9f3;
+  --color-acento-trilho: #e3effd;
+
+  /* Status: sempre com ícone + rótulo */
+  --color-ok: #0aac23;
+  --color-ok-texto: #006c10;
+  --color-ok-fundo: #e8f7ea;
+  --color-cursando: #257de0;
+  --color-cursando-fundo: #e3effd;
+  --color-alerta: #fbb315;
+  --color-alerta-texto: #8a5a00;
+  --color-alerta-fundo: #fff6e0;
+  --color-critico: #dc3c3d;
+  --color-critico-fundo: #fdeceb;
+  --color-bloqueada: #a3a8b3;
+  --color-bloqueada-fundo: #f1f2f4;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background: var(--color-fundo);
+  color: var(--color-texto);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.listrado {
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--color-acento-claro) 0 4px,
+    color-mix(in srgb, var(--color-acento-claro) 55%, white) 4px 8px
+  );
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
