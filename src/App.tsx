@@ -6,19 +6,25 @@ import { Importar } from './ui/Importar'
 import { Mapa } from './ui/Mapa'
 import { Optativas } from './ui/Optativas'
 import { Painel } from './ui/Painel'
+import { Desempenho } from './ui/Desempenho'
+import { Planejador } from './ui/Planejador'
+import { useHistorico } from './ui/useHistorico'
 import { useDados } from './ui/store'
 
-type Aba = 'painel' | 'falta' | 'mapa' | 'optativas'
+type Aba = 'painel' | 'falta' | 'mapa' | 'optativas' | 'planejador' | 'desempenho'
 
 const ABAS: { id: Aba; rotulo: string }[] = [
   { id: 'painel', rotulo: 'Painel' },
   { id: 'falta', rotulo: 'O que falta' },
   { id: 'mapa', rotulo: 'Mapa do curso' },
   { id: 'optativas', rotulo: 'Optativas' },
+  { id: 'planejador', rotulo: 'Planejador' },
+  { id: 'desempenho', rotulo: 'Desempenho' },
 ]
 
 export default function App() {
   const [dados, salvar] = useDados()
+  const [historico, salvarHistorico] = useHistorico()
   const [aba, setAba] = useState<Aba>('painel')
   const [importando, setImportando] = useState(false)
   const motor = useMemo(() => (dados ? new Motor(dados) : null), [dados])
@@ -26,8 +32,9 @@ export default function App() {
   if (!dados || !motor || importando) {
     return (
       <Importar
-        aoImportar={(d) => {
+        aoImportar={(d, h) => {
           salvar(d)
+          if (h) salvarHistorico(h)
           setImportando(false)
           setAba('painel')
         }}
@@ -64,7 +71,10 @@ export default function App() {
             </button>
             <button
               onClick={() => {
-                if (confirm('Apagar os dados salvos neste navegador?')) salvar(null)
+                if (confirm('Apagar os dados salvos neste navegador?')) {
+                  salvar(null)
+                  salvarHistorico(null)
+                }
               }}
               className="rounded-full px-3 py-1.5 text-sm text-texto-2 hover:bg-fundo"
             >
@@ -87,11 +97,6 @@ export default function App() {
                 </button>
               </li>
             ))}
-            <li>
-              <span className="block px-3 py-2.5 text-sm whitespace-nowrap text-texto-3" title="Em construção">
-                Planejador <span className="rounded bg-fundo px-1 text-[10px]">em breve</span>
-              </span>
-            </li>
           </ul>
         </nav>
       </header>
@@ -101,6 +106,8 @@ export default function App() {
         {aba === 'falta' && <Falta motor={motor} irPara={irPara} />}
         {aba === 'mapa' && <Mapa motor={motor} />}
         {aba === 'optativas' && <Optativas motor={motor} />}
+        {aba === 'planejador' && <Planejador motor={motor} />}
+        {aba === 'desempenho' && <Desempenho historico={historico} aoImportar={salvarHistorico} aoApagar={() => salvarHistorico(null)} />}
       </main>
 
       <footer className="mx-auto max-w-7xl px-4 pb-8 text-xs text-texto-3">

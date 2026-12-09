@@ -1,9 +1,10 @@
 import { useRef, useState } from 'react'
 import { ErroImportacao, parseSisacad } from '../core/parseSisacad'
+import { parseHistoricoLinhas, type Historico } from '../core/historico'
 import type { DadosSisacad } from '../core/types'
 import { Icone } from './comum'
 
-export function Importar({ aoImportar, aoCancelar }: { aoImportar: (d: DadosSisacad) => void; aoCancelar?: () => void }) {
+export function Importar({ aoImportar, aoCancelar }: { aoImportar: (d: DadosSisacad, h?: Historico) => void; aoCancelar?: () => void }) {
   const [erro, setErro] = useState<string | null>(null)
   const [arrastando, setArrastando] = useState(false)
   const input = useRef<HTMLInputElement>(null)
@@ -24,8 +25,11 @@ export function Importar({ aoImportar, aoCancelar }: { aoImportar: (d: DadosSisa
   }
 
   const usarExemplo = async () => {
-    const { default: html } = await import('../exemplo/sisacad-exemplo.html?raw')
-    aoImportar(parseSisacad(html))
+    const [{ default: html }, { linhasHistoricoExemplo }] = await Promise.all([
+      import('../exemplo/sisacad-exemplo.html?raw'),
+      import('../exemplo/historicoExemplo'),
+    ])
+    aoImportar(parseSisacad(html), { ...parseHistoricoLinhas(linhasHistoricoExemplo), importadoEm: new Date().toISOString() })
   }
 
   return (
